@@ -1,0 +1,952 @@
+<!doctype html>
+<!--
+  La privacy di Attimi: la pagina web che chiedono App Store Connect e la schermata di Attimi completo.
+  Un file solo, senza script, cookie né risorse esterne: HTML e CSS stanno qui dentro.
+
+  Sette lingue, una per <article>, con l'id della lingua dell'app: it, es, fr, de, pt-BR, zh-Hans, en.
+  L'indirizzo con #de apre il tedesco, quello con #it l'italiano. Senza # (o con una lingua che non c'è)
+  si vede l'inglese, come nell'app. L'inglese sta per ultimo apposta: il CSS lo nasconde quando prima
+  c'è la lingua scelta.
+
+  Quando cambi un testo, cambialo in tutte le lingue, con lo stesso tono dell'app (frasi corte, al tu),
+  e aggiorna la data in fondo a ognuna.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F0E6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F2A3F" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no, date=no, address=no, email=no">
+<meta name="description" content="Attimi does not collect data. What stays on your phone, how purchases work and how to reach us.">
+<title>Attimi · Privacy</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1024 1024'%3E%3CclipPath id='c'%3E%3Crect width='1024' height='1024' rx='230'/%3E%3C/clipPath%3E%3Cg clip-path='url%28%23c%29'%3E%3Crect width='1024' height='1024' fill='%23F5F0E6'/%3E%3Ccircle cx='736' cy='300' r='74' fill='%23B4623E'/%3E%3Crect y='628' width='1024' height='16' fill='%23CDBFA6'/%3E%3Crect y='644' width='1024' height='380' fill='%23BCD0D8'/%3E%3Cpath d='M120 800q85-20 170 0M620 868q115-20 230 0M330 940q75-20 150 0' fill='none' stroke='%23DDE8EC' stroke-width='16' stroke-linecap='round'/%3E%3Cpath d='M172 560H852L716 716H308Z' fill='%23466F5F'/%3E%3Cpath d='M172 560H390L308 716ZM852 560H634L716 716Z' fill='%232A5340'/%3E%3Cpath d='M512 333L390 560H512Z' fill='%232F5B4F'/%3E%3Cpath d='M512 333V560H634Z' fill='%235E8370'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+  /* I colori di Attimi (Palette.swift): la carta di giorno, la notte quando il telefono è scuro. */
+  :root {
+    color-scheme: light dark;
+    --carta: #F5F0E6;
+    --card: #FBF8F2;
+    --linee: #E2D8C6;
+    --testo: #1E2A25;
+    --testo-2: #3F4945;
+    --testo-3: #5F6964;
+    --verde: #2F5B4F;
+    --su-verde: #FBF8F2;
+    /* Il riquadro in cima è sul verde di Ricaricare, come in «Privacy e limiti». */
+    --riquadro: #DDE8DF;
+    --riquadro-testo: #2A5340;
+    /* L'icona dell'app (strumenti/GeneraIcona.swift): la barchetta di carta sul canale. */
+    --i-cielo: #F5F0E6;
+    --i-argine: #CDBFA6;
+    --i-acqua: #BCD0D8;
+    --i-onde: #DDE8EC;
+    --i-astro: #B4623E;
+    --i-luna: 0;
+    --i-luce: #5E8370;
+    --i-ombra: #2F5B4F;
+    --i-scafo: #466F5F;
+    --i-punte: #2A5340;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --carta: #1F2A3F;
+      --card: #27344B;
+      --linee: #3A4760;
+      --testo: #F1EAD6;
+      --testo-2: #CFC8B6;
+      --testo-3: #A9A493;
+      /* Il verde bosco sul blu resterebbe sotto 3:1: di notte il verde chiaro, col testo scuro sopra. */
+      --verde: #9CC3B2;
+      --su-verde: #1F2A3F;
+      --riquadro: #27344B;
+      --riquadro-testo: #F1EAD6;
+      --i-cielo: #1F2A3F;
+      --i-argine: #3A4760;
+      --i-acqua: #2B3B57;
+      --i-onde: #3D4F6E;
+      --i-astro: #F1EAD6;
+      --i-luna: 1;
+      --i-luce: #F1EAD6;
+      --i-ombra: #D3C8AE;
+      --i-scafo: #E4DBC4;
+      --i-punte: #C2B596;
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+  /* Su iPhone e iPad il testo segue la dimensione scelta nelle Impostazioni (Dynamic Type). */
+  @supports (font: -apple-system-body) and (-webkit-touch-callout: none) {
+    html { font: -apple-system-body; }
+  }
+
+  body {
+    margin: 0;
+    background: var(--carta);
+    color: var(--testo);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial,
+      "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    line-height: 1.55;
+    overflow-wrap: break-word;
+  }
+
+  /* Una lingua alla volta: quella dell'indirizzo (#de), se no l'inglese, che sta per ultimo. */
+  .lingua {
+    display: none;
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 1.25rem 1rem 3rem;
+  }
+  .lingua:target,
+  #en { display: block; }
+  .lingua:target ~ #en { display: none; }
+  @media (min-width: 40em) {
+    .lingua { padding: 2.5rem 1.5rem 4rem; }
+  }
+
+  .marchio {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    margin: 0 0 1.25rem;
+    font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+  }
+  .icona {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 22.5%;
+    box-shadow: 0 0 0 1px var(--linee);
+  }
+
+  .lingue {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .375rem;
+    margin: 0 0 2rem;
+  }
+  .lingue a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: .25rem .6875rem;
+    border: 1px solid var(--linee);
+    border-radius: 22px;
+    background: var(--card);
+    color: var(--testo);
+    font-size: .875rem;
+    line-height: 1.25;
+    text-decoration: none;
+  }
+  .lingue a[aria-current="true"] {
+    border-color: var(--verde);
+    background: var(--verde);
+    color: var(--su-verde);
+    font-weight: 600;
+  }
+
+  h1, h2 {
+    font-family: ui-serif, "New York", "Iowan Old Style", Georgia, serif;
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  h1 {
+    margin: 0;
+    font-size: 2.125rem;
+    letter-spacing: -.01em;
+  }
+  .sotto {
+    margin: .375rem 0 0;
+    color: var(--testo-2);
+    font-size: 1.0625rem;
+  }
+  h2 {
+    margin: 2.25rem 0 .625rem;
+    font-size: 1.375rem;
+  }
+
+  p, li { text-wrap: pretty; }
+  p { margin: .625rem 0; }
+  ul {
+    margin: .625rem 0;
+    padding-left: 1.25rem;
+  }
+  li { margin: .375rem 0; }
+  li::marker { color: var(--testo-3); }
+
+  a {
+    color: var(--verde);
+    text-decoration-thickness: .07em;
+    text-underline-offset: .18em;
+    overflow-wrap: anywhere;
+  }
+  a:focus-visible {
+    outline: 3px solid var(--verde);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  .riquadro {
+    margin: 1.75rem 0 0;
+    padding: 1.25rem 1.25rem 1rem;
+    border-radius: 22px;
+    background: var(--riquadro);
+    color: var(--riquadro-testo);
+  }
+  .riquadro h2 {
+    display: flex;
+    align-items: center;
+    gap: .625rem;
+    margin: 0 0 .5rem;
+    font-family: inherit;
+    font-size: 1.0625rem;
+  }
+  .riquadro h2 svg {
+    flex: none;
+    width: 1.375em;
+    height: 1.375em;
+  }
+  .riquadro li::marker { color: currentColor; }
+
+  .scheda {
+    margin: .75rem 0 0;
+    padding: .25rem 1.25rem;
+    border: 1px solid var(--linee);
+    border-radius: 20px;
+    background: var(--card);
+  }
+  .scheda div { padding: .75rem 0; }
+  .scheda div + div { border-top: 1px solid var(--linee); }
+  .scheda dt {
+    color: var(--testo-2);
+    font-size: .875rem;
+  }
+  .scheda dd {
+    margin: .125rem 0 0;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .piede {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--linee);
+    color: var(--testo-3);
+    font-size: .875rem;
+  }
+  .piede p { margin: .375rem 0; }
+
+  :lang(zh) { line-height: 1.75; }
+  :lang(zh) :is(h1, h2) {
+    font-family: system-ui, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    letter-spacing: 0;
+  }
+
+  @media print {
+    .lingue { display: none; }
+  }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute" aria-hidden="true" focusable="false">
+  <symbol id="icona" viewBox="0 0 1024 1024">
+    <rect width="1024" height="1024" style="fill: var(--i-cielo)"/>
+    <circle cx="736" cy="300" r="74" style="fill: var(--i-astro)"/>
+    <circle cx="778" cy="272" r="74" style="fill: var(--i-cielo); opacity: var(--i-luna)"/>
+    <rect y="628" width="1024" height="16" style="fill: var(--i-argine)"/>
+    <rect y="644" width="1024" height="380" style="fill: var(--i-acqua)"/>
+    <path d="M120 800q85-20 170 0M620 868q115-20 230 0M330 940q75-20 150 0" style="fill: none; stroke: var(--i-onde); stroke-width: 16; stroke-linecap: round"/>
+    <path d="M172 560H852L716 716H308Z" style="fill: var(--i-scafo)"/>
+    <path d="M172 560H390L308 716ZM852 560H634L716 716Z" style="fill: var(--i-punte)"/>
+    <path d="M512 333L390 560H512Z" style="fill: var(--i-ombra)"/>
+    <path d="M512 333V560H634Z" style="fill: var(--i-luce)"/>
+  </symbol>
+  <symbol id="lucchetto" viewBox="0 0 24 24">
+    <path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    <rect x="5" y="10.5" width="14" height="10" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+  </symbol>
+</svg>
+
+<!-- Italiano -->
+<article class="lingua" id="it" lang="it">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="Lingua">
+    <a href="#it" hreflang="it" lang="it" aria-current="true">Italiano</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#es" hreflang="es" lang="es">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <header>
+    <h1>Privacy</h1>
+    <p class="sotto">Che cosa resta sul tuo telefono, e che cosa no.</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>Tutto resta sul tuo telefono</h2>
+    <ul>
+      <li>Niente account, niente server, niente pubblicità.</li>
+      <li>Attimi non tiene statistiche su come la usi e non contiene codice di altre aziende.</li>
+      <li>Attimi non va in rete e funziona anche in modalità aereo. Solo gli acquisti passano dall’App Store.</li>
+      <li>Quello che fai negli attimi non arriva a nessuno, nemmeno a noi.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Che cosa resta sul telefono</h2>
+    <p>Sul tuo telefono Attimi tiene solo due cose:</p>
+    <ul>
+      <li>le impostazioni: vibrazione, suoni, modalità notte e dopo quanti minuti arriva «Basta così?»;</li>
+      <li>i pensieri che metti nel cassetto di Origami, con i loro passi, se li hai scritti.</li>
+    </ul>
+    <p>Stanno nella memoria di Attimi, sul tuo telefono: a noi non arrivano. Se fai il backup dell’iPhone, su iCloud o sul computer, finiscono anche lì, come i dati delle altre app.</p>
+    <p>Il resto non si salva mai: vive solo mentre sei in un attimo. Il check-in, la risposta a «Come va adesso?», il foglietto che diventa barchetta, quello che scrivi sulla sabbia, le finestre che spegni.</p>
+  </section>
+
+  <section>
+    <h2>Esportare e cancellare</h2>
+    <p>Nella schermata principale di Attimi tocca il lucchetto in alto a destra: si apre «Privacy e limiti».</p>
+    <ul>
+      <li>«Esporta tutto» prepara un file di testo con le impostazioni e i pensieri del cassetto. Lo salvi o lo mandi dove vuoi.</li>
+      <li>«Cancella tutto» svuota il cassetto e riporta le impostazioni come all’inizio. I pensieri cancellati non si possono recuperare.</li>
+      <li>Nel cassetto di Origami puoi anche togliere un pensiero alla volta.</li>
+    </ul>
+    <p>Se cancelli Attimi dal telefono, se ne va anche tutto quello che c’era dentro.</p>
+  </section>
+
+  <section>
+    <h2>Gli acquisti</h2>
+    <p>Otto attimi sono gratis per sempre. Gli altri si aprono con Attimi completo, che compri nell’App Store.</p>
+    <ul>
+      <li>Paghi con il tuo account Apple. Il pagamento lo gestisce Apple: noi non vediamo il tuo nome, il tuo indirizzo email né i tuoi dati di pagamento.</li>
+      <li>Per sapere quali attimi sono aperti, Attimi lo chiede all’App Store del tuo telefono. È il telefono a parlare con Apple, non Attimi.</li>
+      <li>Gli acquisti li tiene il tuo account Apple: «Cancella tutto» non li tocca.</li>
+      <li>Apple ci fa vedere solo numeri d’insieme, per esempio quanti acquisti ci sono stati in ogni paese. Mai chi ha comprato.</li>
+    </ul>
+    <p>Se nelle impostazioni dell’iPhone hai scelto di condividere le analisi con gli sviluppatori, Apple può mandarci anche rapporti anonimi quando l’app si chiude per un errore, e numeri d’insieme sull’uso. Lo decidi tu, in Impostazioni&nbsp;› Privacy e sicurezza&nbsp;› Analisi e miglioramenti.</p>
+    <p>Per quello che fa Apple valgono le regole di Apple sulla privacy: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Consiglia un attimo</h2>
+    <p>In fondo alla schermata principale puoi scrivere un’idea per un attimo nuovo. Finché la mail non parte, il testo resta solo nell’app e non si salva.</p>
+    <ul>
+      <li>Attimi prepara la mail, ma la mandi tu, dalla tua app di posta. Da solo non manda niente.</li>
+      <li>La mail arriva ad <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>. La riceviamo noi: vediamo il tuo indirizzo email (con il tuo nome, se la tua posta lo aggiunge) e quello che hai scritto.</li>
+      <li>Li usiamo solo per leggere la tua idea e, se serve, risponderti. Non li diamo a nessuno e non ti scriviamo per altro.</li>
+      <li>Teniamo la mail finché serve per la tua idea, poi la cancelliamo.</li>
+      <li>La casella è su Gmail, di Google: le mail restano conservate lì.</li>
+    </ul>
+    <p>Se vuoi che cancelliamo la tua mail, scrivici ad <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: la cancelliamo.</p>
+  </section>
+
+  <section>
+    <h2>I tuoi diritti</h2>
+    <p>Puoi chiederci in ogni momento di vedere i dati che abbiamo su di te, di correggerli, di cancellarli o di non usarli più. In pratica sono solo le mail che ci hai mandato: dei tuoi pensieri e delle tue impostazioni non sappiamo niente.</p>
+    <p>Scrivici ad <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: ti rispondiamo entro un mese.</p>
+    <p>Se pensi che non trattiamo bene i tuoi dati, puoi rivolgerti al Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>) o all’autorità per la protezione dei dati del paese dove vivi.</p>
+  </section>
+
+  <section>
+    <h2>Chi risponde dei dati</h2>
+    <dl class="scheda">
+      <div><dt>Titolare del trattamento</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>Contatto</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>Questa pagina non usa cookie né script e non carica niente da altri siti. Se cambia, cambia anche la data qui sotto.</p>
+    <p>Ultima modifica: <time datetime="2026-12-09">9 dicembre 2026</time></p>
+  </footer>
+</article>
+
+<!-- Español -->
+<article class="lingua" id="es" lang="es">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="Idioma">
+    <a href="#it" hreflang="it" lang="it">Italiano</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#es" hreflang="es" lang="es" aria-current="true">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <header>
+    <h1>Privacidad</h1>
+    <p class="sotto">Qué se queda en tu teléfono, y qué no.</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>Todo se queda en tu teléfono</h2>
+    <ul>
+      <li>Sin cuenta, sin servidores, sin publicidad.</li>
+      <li>Attimi no lleva estadísticas de cómo usas la app y no contiene código de otras empresas.</li>
+      <li>Attimi no se conecta a internet y funciona también en modo avión. Solo las compras pasan por el App Store.</li>
+      <li>Lo que haces en los momentos no le llega a nadie, ni siquiera a nosotros.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Qué se queda en el teléfono</h2>
+    <p>En tu teléfono Attimi guarda solo dos cosas:</p>
+    <ul>
+      <li>los ajustes: vibración, sonidos, modo noche y después de cuántos minutos aparece «¿Suficiente?»;</li>
+      <li>los pensamientos que guardas en el cajón de Origami, con sus pasos, si los escribiste.</li>
+    </ul>
+    <p>Se quedan en la memoria de Attimi, en tu teléfono: a nosotros no nos llegan. Si haces una copia de seguridad del iPhone, en iCloud o en el ordenador, también van ahí, como los datos de las demás apps.</p>
+    <p>Lo demás no se guarda nunca: solo vive mientras estás en un momento. El check-in, tu respuesta a «¿Cómo estás ahora?», el papelito que se convierte en barquito, lo que escribes en la arena, las ventanas que apagas.</p>
+  </section>
+
+  <section>
+    <h2>Exportar y borrar</h2>
+    <p>En la pantalla principal de Attimi, toca el candado de arriba a la derecha: se abre «Privacidad y límites».</p>
+    <ul>
+      <li>«Exportar todo» prepara un archivo de texto con los ajustes y los pensamientos del cajón. Lo guardas o lo envías donde quieras.</li>
+      <li>«Borrar todo» vacía el cajón y deja los ajustes como al principio. Los pensamientos borrados no se pueden recuperar.</li>
+      <li>En el cajón de Origami también puedes quitar los pensamientos de uno en uno.</li>
+    </ul>
+    <p>Si borras Attimi del teléfono, se va también todo lo que había dentro.</p>
+  </section>
+
+  <section>
+    <h2>Las compras</h2>
+    <p>Ocho momentos son gratis para siempre. Los demás se abren con Attimi completo, que compras en el App Store.</p>
+    <ul>
+      <li>Pagas con tu cuenta de Apple. El pago lo gestiona Apple: no vemos tu nombre, tu dirección de correo ni tus datos de pago.</li>
+      <li>Para saber qué momentos están abiertos, Attimi se lo pregunta al App Store de tu teléfono. Es tu teléfono el que habla con Apple, no Attimi.</li>
+      <li>Tus compras las guarda tu cuenta de Apple: «Borrar todo» no las toca.</li>
+      <li>Apple solo nos muestra cifras de conjunto, por ejemplo cuántas compras hubo en cada país. Nunca quién compró.</li>
+    </ul>
+    <p>Si en los ajustes del iPhone elegiste compartir los análisis con los desarrolladores, Apple también puede enviarnos informes anónimos cuando la app se cierra por un error, y cifras de conjunto sobre el uso. Lo decides tú, en Ajustes&nbsp;› Privacidad y seguridad&nbsp;› Análisis y mejoras.</p>
+    <p>Para lo que hace Apple valen las normas de privacidad de Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Sugiere un momento</h2>
+    <p>Al final de la pantalla principal puedes escribir una idea para un momento nuevo. Hasta que el correo sale, el texto se queda solo en la app y no se guarda.</p>
+    <ul>
+      <li>Attimi prepara el correo, pero lo envías tú, desde tu app de correo. Por su cuenta no envía nada.</li>
+      <li>El correo llega a <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>. Lo recibimos nosotros: vemos tu dirección de correo (con tu nombre, si tu correo lo añade) y lo que escribiste.</li>
+      <li>Los usamos solo para leer tu idea y, si hace falta, contestarte. No se los damos a nadie y no te escribimos para nada más.</li>
+      <li>Guardamos el correo mientras nos sirve para tu idea; luego lo borramos.</li>
+      <li>El buzón está en Gmail, de Google: los correos se guardan allí.</li>
+    </ul>
+    <p>Si quieres que borremos tu correo, escríbenos a <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: lo borramos.</p>
+  </section>
+
+  <section>
+    <h2>Tus derechos</h2>
+    <p>Puedes pedirnos en cualquier momento ver los datos que tenemos sobre ti, corregirlos, borrarlos o que dejemos de usarlos. En la práctica son solo los correos que nos enviaste: de tus pensamientos y tus ajustes no sabemos nada.</p>
+    <p>Escríbenos a <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: te contestamos en un plazo de un mes.</p>
+    <p>Si crees que no tratamos bien tus datos, puedes acudir a la autoridad italiana de protección de datos, el Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>), o a la autoridad de protección de datos del país donde vives.</p>
+  </section>
+
+  <section>
+    <h2>Quién responde de los datos</h2>
+    <dl class="scheda">
+      <div><dt>Responsable del tratamiento</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>Contacto</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>Esta página no usa cookies ni scripts y no carga nada de otros sitios. Si cambia, cambia también la fecha de abajo.</p>
+    <p>Última modificación: <time datetime="2026-12-09">9 de diciembre de 2026</time></p>
+  </footer>
+</article>
+
+<!-- Français -->
+<article class="lingua" id="fr" lang="fr">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="Langue">
+    <a href="#it" hreflang="it" lang="it">Italiano</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#es" hreflang="es" lang="es">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr" aria-current="true">Français</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <header>
+    <h1>Confidentialité</h1>
+    <p class="sotto">Ce qui reste sur ton téléphone, et ce qui ne reste pas.</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>Tout reste sur ton téléphone</h2>
+    <ul>
+      <li>Pas de compte, pas de serveur, pas de publicité.</li>
+      <li>Attimi ne fait pas de statistiques sur ta façon de l’utiliser et ne contient pas de code d’autres entreprises.</li>
+      <li>Attimi ne va pas sur internet et marche aussi en mode avion. Seuls les achats passent par l’App Store.</li>
+      <li>Ce que tu fais dans les instants n’arrive à personne, pas même à nous.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Ce qui reste sur le téléphone</h2>
+    <p>Sur ton téléphone, Attimi garde seulement deux choses&nbsp;:</p>
+    <ul>
+      <li>les réglages&nbsp;: vibration, sons, mode nuit et au bout de combien de minutes arrive «&nbsp;On s’arrête là&nbsp;?&nbsp;»&nbsp;;</li>
+      <li>les pensées que tu mets dans le tiroir d’Origami, avec leurs étapes, si tu en as écrit.</li>
+    </ul>
+    <p>Elles restent dans la mémoire d’Attimi, sur ton téléphone&nbsp;: elles ne nous arrivent jamais. Si tu sauvegardes ton iPhone, sur iCloud ou sur un ordinateur, elles sont aussi dans la sauvegarde, comme les données des autres apps.</p>
+    <p>Le reste n’est jamais enregistré&nbsp;: il ne vit que le temps d’un instant. Le check-in, ta réponse à «&nbsp;Comment ça va, maintenant&nbsp;?&nbsp;», le petit papier qui devient bateau, ce que tu écris sur le sable, les fenêtres que tu éteins.</p>
+  </section>
+
+  <section>
+    <h2>Exporter et effacer</h2>
+    <p>Sur l’écran principal d’Attimi, touche le cadenas en haut à droite&nbsp;: «&nbsp;Confidentialité et limites&nbsp;» s’ouvre.</p>
+    <ul>
+      <li>«&nbsp;Tout exporter&nbsp;» prépare un fichier texte avec les réglages et les pensées du tiroir. Tu l’enregistres ou tu l’envoies où tu veux.</li>
+      <li>«&nbsp;Tout effacer&nbsp;» vide le tiroir et remet les réglages comme au début. Les pensées effacées ne se récupèrent pas.</li>
+      <li>Dans le tiroir d’Origami, tu peux aussi enlever une pensée à la fois.</li>
+    </ul>
+    <p>Si tu supprimes Attimi de ton téléphone, tout ce qu’il contenait s’en va aussi.</p>
+  </section>
+
+  <section>
+    <h2>Les achats</h2>
+    <p>Huit instants sont gratuits pour toujours. Les autres s’ouvrent avec Attimi complet, que tu achètes sur l’App Store.</p>
+    <ul>
+      <li>Tu paies avec ton compte Apple. C’est Apple qui gère le paiement&nbsp;: nous ne voyons ni ton nom, ni ton adresse e-mail, ni tes données de paiement.</li>
+      <li>Pour savoir quels instants sont ouverts, Attimi le demande à l’App Store de ton téléphone. C’est ton téléphone qui parle à Apple, pas Attimi.</li>
+      <li>Tes achats sont gardés par ton compte Apple&nbsp;: «&nbsp;Tout effacer&nbsp;» n’y touche pas.</li>
+      <li>Apple nous montre seulement des chiffres d’ensemble, par exemple combien d’achats il y a eu dans chaque pays. Jamais qui a acheté.</li>
+    </ul>
+    <p>Si, dans les réglages de ton iPhone, tu as choisi de partager les analyses avec les développeurs, Apple peut aussi nous envoyer des rapports anonymes quand l’app se ferme à cause d’une erreur, et des chiffres d’ensemble sur l’utilisation. C’est toi qui choisis, dans Réglages&nbsp;› Confidentialité et sécurité&nbsp;› Analyse et améliorations.</p>
+    <p>Pour ce que fait Apple, ce sont les règles de confidentialité d’Apple qui s’appliquent&nbsp;: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Propose un instant</h2>
+    <p>En bas de l’écran principal, tu peux écrire une idée pour un nouvel instant. Tant que le mail n’est pas parti, le texte reste seulement dans l’app et n’est pas enregistré.</p>
+    <ul>
+      <li>Attimi prépare le mail, mais c’est toi qui l’envoies, depuis ton app de messagerie. Toute seule, l’app n’envoie rien.</li>
+      <li>Le mail arrive à <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>. C’est nous qui le recevons&nbsp;: nous voyons ton adresse e-mail (avec ton nom, si ta messagerie l’ajoute) et ce que tu as écrit.</li>
+      <li>Nous nous en servons seulement pour lire ton idée et, si besoin, te répondre. Nous ne les donnons à personne et nous ne t’écrivons pour rien d’autre.</li>
+      <li>Nous gardons le mail tant qu’il nous sert pour ton idée, puis nous l’effaçons.</li>
+      <li>La boîte aux lettres est chez Gmail, de Google&nbsp;: c’est là que les mails sont conservés.</li>
+    </ul>
+    <p>Si tu veux que nous effacions ton mail, écris-nous à <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>&nbsp;: nous l’effaçons.</p>
+  </section>
+
+  <section>
+    <h2>Tes droits</h2>
+    <p>Tu peux nous demander à tout moment de voir les données que nous avons sur toi, de les corriger, de les effacer ou de ne plus les utiliser. En pratique, ce sont seulement les mails que tu nous as envoyés&nbsp;: de tes pensées et de tes réglages, nous ne savons rien.</p>
+    <p>Écris-nous à <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>&nbsp;: nous te répondons dans un délai d’un mois.</p>
+    <p>Si tu penses que nous ne traitons pas bien tes données, tu peux t’adresser à l’autorité italienne de protection des données, le Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>), ou à celle du pays où tu vis.</p>
+  </section>
+
+  <section>
+    <h2>Qui est responsable des données</h2>
+    <dl class="scheda">
+      <div><dt>Responsable du traitement</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>Cette page n’utilise ni cookies ni scripts et ne charge rien depuis d’autres sites. Si elle change, la date ci-dessous change aussi.</p>
+    <p>Dernière modification&nbsp;: <time datetime="2026-12-09">9&nbsp;décembre 2026</time></p>
+  </footer>
+</article>
+
+<!-- Deutsch -->
+<article class="lingua" id="de" lang="de">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="Sprache">
+    <a href="#it" hreflang="it" lang="it">Italiano</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#es" hreflang="es" lang="es">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#de" hreflang="de" lang="de" aria-current="true">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <header>
+    <h1>Datenschutz</h1>
+    <p class="sotto">Was auf deinem Handy bleibt – und was nicht.</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>Alles bleibt auf deinem Handy</h2>
+    <ul>
+      <li>Kein Konto, keine Server, keine Werbung.</li>
+      <li>Attimi führt keine Statistiken darüber, wie du die App nutzt, und enthält keinen Code von anderen Firmen.</li>
+      <li>Attimi geht nicht ins Internet und funktioniert auch im Flugmodus. Nur Käufe laufen über den App Store.</li>
+      <li>Was du in den Momenten tust, kommt bei niemandem an, auch nicht bei uns.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Was auf dem Handy bleibt</h2>
+    <p>Auf deinem Handy speichert Attimi nur zwei Dinge:</p>
+    <ul>
+      <li>die Einstellungen: Vibration, Töne, Nachtmodus und nach wie vielen Minuten „Genug?“ kommt;</li>
+      <li>die Gedanken, die du in die Schublade von Origami legst, mit ihren Schritten, falls du welche aufgeschrieben hast.</li>
+    </ul>
+    <p>Sie liegen im Speicher von Attimi, auf deinem Handy: Bei uns kommen sie nie an. Wenn du dein iPhone sicherst, in iCloud oder auf einem Computer, sind sie auch im Backup, wie die Daten anderer Apps.</p>
+    <p>Alles andere wird nie gespeichert: Es lebt nur, solange du in einem Moment bist. Der Check-in, deine Antwort auf „Wie geht’s dir jetzt?“, der Zettel, der zum Papierschiffchen wird, was du in den Sand schreibst, die Lichter, die du in den Fenstern ausmachst.</p>
+  </section>
+
+  <section>
+    <h2>Exportieren und löschen</h2>
+    <p>Tippe auf dem Hauptbildschirm von Attimi oben rechts auf das Schloss: „Datenschutz und Grenzen“ öffnet sich.</p>
+    <ul>
+      <li>„Alles exportieren“ erstellt eine Textdatei mit den Einstellungen und den Gedanken aus der Schublade. Du sicherst sie oder schickst sie, wohin du willst.</li>
+      <li>„Alles löschen“ leert die Schublade und setzt die Einstellungen auf den Anfang zurück. Gelöschte Gedanken lassen sich nicht zurückholen.</li>
+      <li>In der Schublade von Origami kannst du auch einzelne Gedanken herausnehmen.</li>
+    </ul>
+    <p>Wenn du Attimi von deinem Handy löschst, verschwindet auch alles, was darin war.</p>
+  </section>
+
+  <section>
+    <h2>Käufe</h2>
+    <p>Acht Momente sind für immer kostenlos. Die anderen öffnen sich mit Attimi komplett, das du im App Store kaufst.</p>
+    <ul>
+      <li>Du bezahlst mit deinem Apple Account. Die Zahlung übernimmt Apple: Wir sehen weder deinen Namen noch deine E-Mail-Adresse noch deine Zahlungsdaten.</li>
+      <li>Welche Momente offen sind, fragt Attimi beim App Store auf deinem Handy nach. Mit Apple spricht dein Handy, nicht Attimi.</li>
+      <li>Deine Käufe bewahrt dein Apple Account auf: „Alles löschen“ rührt sie nicht an.</li>
+      <li>Apple zeigt uns nur Gesamtzahlen, zum Beispiel wie viele Käufe es in jedem Land gab. Nie, wer gekauft hat.</li>
+    </ul>
+    <p>Wenn du in den Einstellungen deines iPhone festgelegt hast, Analysedaten mit App-Entwicklern zu teilen, kann Apple uns auch anonyme Berichte schicken, wenn die App wegen eines Fehlers beendet wird, und Gesamtzahlen zur Nutzung. Das entscheidest du, unter Einstellungen&nbsp;› Datenschutz &amp; Sicherheit&nbsp;› Analyse &amp; Verbesserungen.</p>
+    <p>Für das, was Apple tut, gelten die Datenschutzregeln von Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Schlag einen Moment vor</h2>
+    <p>Ganz unten auf dem Hauptbildschirm kannst du eine Idee für einen neuen Moment aufschreiben. Bis die Mail abgeschickt ist, bleibt der Text nur in der App und wird nicht gespeichert.</p>
+    <ul>
+      <li>Attimi bereitet die Mail vor, aber du schickst sie ab, aus deiner Mail-App. Von allein verschickt Attimi nichts.</li>
+      <li>Die Mail geht an <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>. Wir bekommen sie und sehen deine E-Mail-Adresse (mit deinem Namen, wenn deine Mail-App ihn mitschickt) und was du geschrieben hast.</li>
+      <li>Wir nutzen das nur, um deine Idee zu lesen und dir, wenn nötig, zu antworten. Wir geben nichts davon weiter und schreiben dir zu nichts anderem.</li>
+      <li>Wir behalten die Mail, solange wir sie für deine Idee brauchen, dann löschen wir sie.</li>
+      <li>Das Postfach liegt bei Gmail, also bei Google: Dort werden die Mails aufbewahrt.</li>
+    </ul>
+    <p>Möchtest du, dass wir deine Mail löschen? Schreib uns an <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: Wir löschen sie.</p>
+  </section>
+
+  <section>
+    <h2>Deine Rechte</h2>
+    <p>Du kannst uns jederzeit bitten, dir die Daten zu zeigen, die wir über dich haben, sie zu berichtigen, sie zu löschen oder sie nicht mehr zu verwenden. In der Praxis sind das nur die Mails, die du uns geschickt hast: Über deine Gedanken und deine Einstellungen wissen wir nichts.</p>
+    <p>Schreib uns an <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: Wir antworten dir innerhalb eines Monats.</p>
+    <p>Wenn du findest, dass wir mit deinen Daten nicht gut umgehen, kannst du dich an die italienische Datenschutzbehörde wenden, den Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>), oder an die Datenschutzbehörde in deinem Land.</p>
+  </section>
+
+  <section>
+    <h2>Wer für die Daten verantwortlich ist</h2>
+    <dl class="scheda">
+      <div><dt>Verantwortlicher</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>Kontakt</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>Diese Seite verwendet keine Cookies und keine Skripte und lädt nichts von anderen Websites. Wenn sie sich ändert, ändert sich auch das Datum unten.</p>
+    <p>Zuletzt geändert: <time datetime="2026-12-09">9. Dezember 2026</time></p>
+  </footer>
+</article>
+
+<!-- Português (Brasil) -->
+<article class="lingua" id="pt-BR" lang="pt-BR">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="Idioma">
+    <a href="#it" hreflang="it" lang="it">Italiano</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#es" hreflang="es" lang="es">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR" aria-current="true">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <header>
+    <h1>Privacidade</h1>
+    <p class="sotto">O que fica no seu celular, e o que não fica.</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>Tudo fica no seu celular</h2>
+    <ul>
+      <li>Sem conta, sem servidores, sem anúncios.</li>
+      <li>O Attimi não faz estatísticas sobre como você usa o app e não tem código de outras empresas.</li>
+      <li>O Attimi não se conecta à internet e funciona até no modo avião. Só as compras passam pela App Store.</li>
+      <li>O que você faz nos momentos não chega a ninguém, nem a nós.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>O que fica no celular</h2>
+    <p>No seu celular, o Attimi guarda só duas coisas:</p>
+    <ul>
+      <li>as configurações: vibração, sons, modo noturno e depois de quantos minutos aparece “Chega?”;</li>
+      <li>os pensamentos que você guarda na gaveta do Origami, com os passos, se você escreveu algum.</li>
+    </ul>
+    <p>Elas ficam na memória do Attimi, no seu celular: nunca chegam até nós. Se você faz backup do iPhone, no iCloud ou no computador, elas vão junto, como os dados dos outros apps.</p>
+    <p>Todo o resto nunca é salvo: só existe enquanto você está num momento. O check-in, sua resposta a “Como você está agora?”, o papelzinho que vira barquinho, o que você escreve na areia, as janelas que você apaga.</p>
+  </section>
+
+  <section>
+    <h2>Exportar e apagar</h2>
+    <p>Na tela principal do Attimi, toque no cadeado no canto superior direito: abre “Privacidade e limites”.</p>
+    <ul>
+      <li>“Exportar tudo” prepara um arquivo de texto com as configurações e os pensamentos da gaveta. Você salva ou envia para onde quiser.</li>
+      <li>“Apagar tudo” esvazia a gaveta e deixa as configurações como no início. Os pensamentos apagados não podem ser recuperados.</li>
+      <li>Na gaveta do Origami, você também pode tirar um pensamento de cada vez.</li>
+    </ul>
+    <p>Se você apagar o Attimi do celular, tudo o que estava nele vai junto.</p>
+  </section>
+
+  <section>
+    <h2>As compras</h2>
+    <p>Oito momentos são grátis para sempre. Os outros se abrem com o Attimi completo, que você compra na App Store.</p>
+    <ul>
+      <li>Você paga com sua Conta Apple. Quem cuida do pagamento é a Apple: não vemos seu nome, seu endereço de e-mail nem seus dados de pagamento.</li>
+      <li>Para saber quais momentos estão abertos, o Attimi pergunta à App Store do seu celular. Quem fala com a Apple é o celular, não o Attimi.</li>
+      <li>Suas compras ficam guardadas na sua Conta Apple: “Apagar tudo” não mexe nelas.</li>
+      <li>A Apple só nos mostra números gerais, por exemplo quantas compras houve em cada país. Nunca quem comprou.</li>
+    </ul>
+    <p>Se, nos Ajustes do iPhone, você escolheu compartilhar análises com os desenvolvedores, a Apple também pode nos enviar relatórios anônimos quando o app fecha por causa de um erro, e números gerais sobre o uso. Quem decide é você, em Ajustes&nbsp;› Privacidade e Segurança&nbsp;› Análise e Melhorias.</p>
+    <p>Para o que a Apple faz, valem as regras de privacidade da Apple: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Sugira um momento</h2>
+    <p>No fim da tela principal, você pode escrever uma ideia para um momento novo. Até o e-mail sair, o texto fica só no app e não é salvo.</p>
+    <ul>
+      <li>O Attimi prepara o e-mail, mas quem envia é você, pelo seu app de e-mail. Sozinho, ele não envia nada.</li>
+      <li>O e-mail chega em <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>. Quem recebe somos nós: vemos seu endereço de e-mail (com seu nome, se o seu e-mail acrescentar) e o que você escreveu.</li>
+      <li>Usamos isso só para ler sua ideia e, se precisar, responder. Não passamos para ninguém e não escrevemos para você sobre outros assuntos.</li>
+      <li>Guardamos o e-mail enquanto ele serve para a sua ideia; depois, apagamos.</li>
+      <li>A caixa de entrada fica no Gmail, do Google: é lá que os e-mails ficam guardados.</li>
+    </ul>
+    <p>Se quiser que a gente apague seu e-mail, escreva para <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: nós apagamos.</p>
+  </section>
+
+  <section>
+    <h2>Seus direitos</h2>
+    <p>Você pode nos pedir a qualquer momento para ver os dados que temos sobre você, para corrigir, apagar ou parar de usar esses dados. Na prática, são só os e-mails que você nos enviou: sobre seus pensamentos e suas configurações, não sabemos nada.</p>
+    <p>Escreva para <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: respondemos em até um mês.</p>
+    <p>Se achar que não estamos tratando bem seus dados, você pode procurar a autoridade italiana de proteção de dados, o Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>), ou a autoridade de proteção de dados do seu país (no Brasil, a ANPD).</p>
+  </section>
+
+  <section>
+    <h2>Quem responde pelos dados</h2>
+    <dl class="scheda">
+      <div><dt>Controlador</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>Contato</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>Esta página não usa cookies nem scripts e não carrega nada de outros sites. Se ela mudar, a data abaixo muda junto.</p>
+    <p>Última alteração: <time datetime="2026-12-09">9 de dezembro de 2026</time></p>
+  </footer>
+</article>
+
+<!-- 简体中文 -->
+<article class="lingua" id="zh-Hans" lang="zh-Hans">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="语言">
+    <a href="#it" hreflang="it" lang="it">Italiano</a>
+    <a href="#en" hreflang="en" lang="en">English</a>
+    <a href="#es" hreflang="es" lang="es">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans" aria-current="true">简体中文</a>
+  </nav>
+  <header>
+    <h1>隐私</h1>
+    <p class="sotto">什么会留在你的手机上，什么不会。</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>一切都留在你的手机上</h2>
+    <ul>
+      <li>无需账号，没有服务器，没有广告。</li>
+      <li>Attimi 不统计你如何使用它，也不包含其他公司的代码。</li>
+      <li>Attimi 不联网，开着飞行模式也能用。只有购买会通过 App Store。</li>
+      <li>你在片刻里做的事不会传给任何人，连我们也不会知道。</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>什么会留在手机上</h2>
+    <p>Attimi 在你的手机上只保存两样东西：</p>
+    <ul>
+      <li>设置：振动、声音、夜间模式，以及多久后问“先到这里吧？”；</li>
+      <li>你放进折纸抽屉里的念头，以及你为它们写下的步骤。</li>
+    </ul>
+    <p>它们保存在 Attimi 的存储空间里，就在你的手机上，从不会传到我们这里。如果你把 iPhone 备份到 iCloud 或电脑，它们也会和其他 App 的数据一样进入备份。</p>
+    <p>其他的一切都不会保存，只在你进行片刻时存在：你选的区域、对“现在感觉怎么样？”的回答、变成纸船的小纸条、你在沙滩上写的字、你熄灭的窗灯。</p>
+  </section>
+
+  <section>
+    <h2>导出和删除</h2>
+    <p>在 Attimi 的主屏幕上，轻点右上角的锁，就会打开“隐私与限制”。</p>
+    <ul>
+      <li>“全部导出”会生成一个文本文件，包含设置和抽屉里的念头。你可以把它存起来，或发到你想要的地方。</li>
+      <li>“全部删除”会清空抽屉，并把设置恢复成最初的样子。删掉的念头无法恢复。</li>
+      <li>在折纸的抽屉里，你也可以一次只删掉一个念头。</li>
+    </ul>
+    <p>如果你从手机上删除 Attimi，里面的一切也会随之消失。</p>
+  </section>
+
+  <section>
+    <h2>购买</h2>
+    <p>八个片刻永远免费。其余的片刻随 Attimi 完整版开放，你可以在 App Store 购买。</p>
+    <ul>
+      <li>你用自己的 Apple 账户付款。付款由 Apple 处理：我们看不到你的姓名、电子邮件地址或付款信息。</li>
+      <li>Attimi 会向你手机上的 App Store 询问哪些片刻已经开放。和 Apple 通信的是你的手机，不是 Attimi。</li>
+      <li>你的购买记录保存在 Apple 账户里：“全部删除”不会影响它们。</li>
+      <li>Apple 只给我们看总体数字，比如每个国家有多少笔购买，从不告诉我们是谁买的。</li>
+    </ul>
+    <p>如果你在 iPhone 设置中选择了与 App 开发者共享分析数据，当 App 因错误而关闭时，Apple 还可能向我们发送匿名报告，以及使用情况的总体数字。这由你决定，可以在“设置&nbsp;› 隐私与安全性&nbsp;› 分析与改进”中更改。</p>
+    <p>Apple 所做的事情适用 Apple 的隐私政策：<a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>。</p>
+  </section>
+
+  <section>
+    <h2>建议一个新片刻</h2>
+    <p>在主屏幕最下方，你可以写下一个新片刻的想法。邮件发出之前，文字只留在 App 里，不会保存。</p>
+    <ul>
+      <li>Attimi 会准备好邮件，但要由你用自己的邮件 App 发送。Attimi 不会自己发送任何东西。</li>
+      <li>邮件会发到 <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>。收到邮件的是我们：我们会看到你的电子邮件地址（如果你的邮箱附上了名字，也会看到名字）和你写的内容。</li>
+      <li>我们只用这些来阅读你的想法，必要时给你回信。我们不会把它们交给任何人，也不会为别的事给你写信。</li>
+      <li>我们只在处理你的想法需要时保留这封邮件，之后就删除。</li>
+      <li>这个邮箱在 Gmail 上，属于 Google：邮件保存在那里。</li>
+    </ul>
+    <p>如果你希望我们删除你的邮件，请写信到 <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>，我们会删除。</p>
+  </section>
+
+  <section>
+    <h2>你的权利</h2>
+    <p>你可以随时请我们给你看我们掌握的关于你的数据，或者更正、删除这些数据，或者不再使用它们。实际上只有你发给我们的邮件：关于你的念头和设置，我们一无所知。</p>
+    <p>请写信到 <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>，我们会在一个月内回复。</p>
+    <p>如果你觉得我们没有妥善处理你的数据，可以联系意大利数据保护机构 Garante per la protezione dei dati personali（<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>），或你所在国家或地区的数据保护机构。</p>
+  </section>
+
+  <section>
+    <h2>谁对数据负责</h2>
+    <dl class="scheda">
+      <div><dt>数据控制者</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>联系方式</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>这个页面不使用 Cookie，也不使用脚本，不从其他网站加载任何内容。如果页面有改动，下面的日期也会更新。</p>
+    <p>最后修改：<time datetime="2026-12-09">2026年12月9日</time></p>
+  </footer>
+</article>
+
+<!-- English: last, because it shows when the address has no language (#…) -->
+<article class="lingua" id="en" lang="en">
+  <p class="marchio"><svg class="icona" aria-hidden="true" focusable="false"><use href="#icona"/></svg>Attimi</p>
+  <nav class="lingue" aria-label="Language">
+    <a href="#it" hreflang="it" lang="it">Italiano</a>
+    <a href="#en" hreflang="en" lang="en" aria-current="true">English</a>
+    <a href="#es" hreflang="es" lang="es">Español</a>
+    <a href="#fr" hreflang="fr" lang="fr">Français</a>
+    <a href="#de" hreflang="de" lang="de">Deutsch</a>
+    <a href="#pt-BR" hreflang="pt-BR" lang="pt-BR">Português (Brasil)</a>
+    <a href="#zh-Hans" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+  </nav>
+  <header>
+    <h1>Privacy</h1>
+    <p class="sotto">What stays on your phone, and what doesn’t.</p>
+  </header>
+
+  <section class="riquadro">
+    <h2><svg aria-hidden="true" focusable="false"><use href="#lucchetto"/></svg>Everything stays on your phone</h2>
+    <ul>
+      <li>No account, no servers, no ads.</li>
+      <li>Attimi keeps no statistics on how you use it, and it contains no code from other companies.</li>
+      <li>Attimi doesn’t go online, and it works in airplane mode too. Only purchases go through the App Store.</li>
+      <li>What you do in the moments reaches no one, not even us.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>What stays on your phone</h2>
+    <p>Attimi keeps only two things on your phone:</p>
+    <ul>
+      <li>the settings: vibration, sounds, night mode and after how many minutes “Enough for now?” appears;</li>
+      <li>the thoughts you put in the Origami drawer, with their steps, if you wrote any.</li>
+    </ul>
+    <p>They stay in Attimi’s storage, on your phone: they never reach us. If you back up your iPhone, to iCloud or to a computer, they go into the backup too, like other apps’ data.</p>
+    <p>Nothing else is ever saved: it only lives while you’re in a moment. The check-in, your answer to “How’s it going now?”, the slip of paper that becomes a paper boat, what you write in the sand, the windows you switch off.</p>
+  </section>
+
+  <section>
+    <h2>Export and delete</h2>
+    <p>On Attimi’s main screen, tap the lock at the top right: “Privacy and limits” opens.</p>
+    <ul>
+      <li>“Export everything” makes a text file with the settings and the thoughts in the drawer. You save it or send it wherever you like.</li>
+      <li>“Delete everything” empties the drawer and puts the settings back the way they were at the start. Deleted thoughts can’t be recovered.</li>
+      <li>In the Origami drawer you can also remove one thought at a time.</li>
+    </ul>
+    <p>If you delete Attimi from your phone, everything in it goes too.</p>
+  </section>
+
+  <section>
+    <h2>Purchases</h2>
+    <p>Eight moments are free forever. The others open with Attimi Complete, which you buy on the App Store.</p>
+    <ul>
+      <li>You pay with your Apple Account. Apple handles the payment: we don’t see your name, your email address or your payment details.</li>
+      <li>To know which moments are open, Attimi asks the App Store on your phone. It’s your phone that talks to Apple, not Attimi.</li>
+      <li>Your purchases are kept by your Apple Account: “Delete everything” doesn’t touch them.</li>
+      <li>Apple only shows us overall numbers, like how many purchases there were in each country. Never who bought.</li>
+    </ul>
+    <p>If, in your iPhone settings, you chose to share analytics with app developers, Apple may also send us anonymous reports when the app closes because of an error, and overall numbers on usage. It’s your choice, in Settings&nbsp;› Privacy &amp; Security&nbsp;› Analytics &amp; Improvements.</p>
+    <p>For what Apple does, Apple’s privacy rules apply: <a href="https://www.apple.com/legal/privacy/">apple.com/legal/privacy</a>.</p>
+  </section>
+
+  <section>
+    <h2>Suggest a moment</h2>
+    <p>At the bottom of the main screen you can write an idea for a new moment. Until the email is sent, the text stays only in the app and isn’t saved.</p>
+    <ul>
+      <li>Attimi prepares the email, but you send it, from your email app. It never sends anything on its own.</li>
+      <li>The email goes to <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>. We receive it, so we see your email address (with your name, if your email app adds it) and what you wrote.</li>
+      <li>We use them only to read your idea and, if needed, to reply. We don’t give them to anyone, and we don’t write to you about anything else.</li>
+      <li>We keep the email as long as we need it for your idea, then we delete it.</li>
+      <li>The mailbox is on Gmail, from Google: that’s where the emails are kept.</li>
+    </ul>
+    <p>If you’d like us to delete your email, write to <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: we’ll delete it.</p>
+  </section>
+
+  <section>
+    <h2>Your rights</h2>
+    <p>You can ask us at any time to see the data we have about you, to correct it, to delete it or to stop using it. In practice that’s only the emails you sent us: we know nothing about your thoughts or your settings.</p>
+    <p>Write to <a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a>: we’ll reply within a month.</p>
+    <p>If you think we’re not handling your data properly, you can contact the Italian data protection authority, the Garante per la protezione dei dati personali (<a href="https://www.garanteprivacy.it/">garanteprivacy.it</a>), or the data protection authority where you live.</p>
+  </section>
+
+  <section>
+    <h2>Who is responsible for the data</h2>
+    <dl class="scheda">
+      <div><dt>Data controller</dt><dd>Daniele Valenzano</dd></div>
+      <div><dt>Contact</dt><dd><a href="mailto:attimi.app@gmail.com">attimi.app@gmail.com</a></dd></div>
+    </dl>
+  </section>
+
+  <footer class="piede">
+    <p>This page uses no cookies or scripts and loads nothing from other sites. If it changes, the date below changes too.</p>
+    <p>Last updated: <time datetime="2026-12-09">9 December 2026</time></p>
+  </footer>
+</article>
+</body>
+</html>
